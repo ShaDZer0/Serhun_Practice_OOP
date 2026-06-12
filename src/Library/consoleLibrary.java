@@ -102,6 +102,7 @@ public class consoleLibrary {
         int i = 1;
         for(Pet pet: pets){
             System.out.println(i+") "+pet.getShortDescription() + " status:" + pet.getStatus());
+            i++;
         }
     }
 }

@@ -118,17 +118,22 @@ public class PetApp {
                         break;
                     if(consoleLibrary.isSelectedIndex(selectedIndex))
                         break;
-                    System.out.println("Would you whant? \n1. Increase energy\n2. Decrease energy\n 0. Menu");
+                    System.out.println("Would you whant? \n1. Increase energy\n2. Decrease energy\n0. Menu");
                     choice = consoleLibrary.inputInt("Enter number: ", 0,2);
                     switch (choice) {
                         case 1:{
-                            int num = consoleLibrary.inputInt("Enter value: ", 0, 100-pets.get(selectedIndex).getEnergy());
+                            int min = 0, max = 100-pets.get(selectedIndex).getEnergy();
+                            int num = consoleLibrary.inputInt("Enter value("+0+" - " +max+"): ", min, max);
                             pets.get(selectedIndex).increaseEnergy(num);
+                            System.out.println(pets.get(selectedIndex).getShortDescription()+ " energy = " + pets.get(selectedIndex).getEnergy());
                             break;
                         }
                         case 2:{
-                            int num = consoleLibrary.inputInt("Enter value: ", 0, pets.get(selectedIndex).getEnergy());
+                            int min = 0, max =pets.get(selectedIndex).getEnergy();
+                            int num = consoleLibrary.inputInt("Enter value("+min+" - "+max+"): ", min,  max );
                             pets.get(selectedIndex).decreaseEnergy(num);
+                            System.out.println(pets.get(selectedIndex).getShortDescription()+ " energy = " + pets.get(selectedIndex).getEnergy());
+                            break;
                         }
                         default:
                             break;
